@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Queue Manager (Minimal SPA)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2>Login</h2>
+        <input type="text" id="username-input" placeholder="Username (e.g., admin, Nikesh, Ashraf)">
+        <input type="password" id="password-input" placeholder="Password (admin: G@123, others: 123)">
+        <button onclick="login()">Login</button>
+        <p id="login-message" style="color: red;"></p>
+    </div>
+
+    <div id="app-container" style="display:none;">
+        <header>
+            <h1>PC Assembly Queue</h1>
+            <div class="header-controls">
+                <button onclick="refreshData()">🔄 Refresh</button>
+                <button id="add-order-btn" onclick="openModal('order-modal')">➕ Add Order</button>
+                <button id="reports-btn" onclick="openReports()">📊 Reports</button>
+                <span id="user-info"></span>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <main id="kanban-board">
+            <!-- Kanban columns will be rendered here by JavaScript -->
+        </main>
+
+        <!-- Modals -->
+        <div id="order-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('order-modal')">&times;</span>
+                <h2>Add New Order</h2>
+                <form id="order-form">
+                    <label>Salesman:</label><select id="salesman-select" required></select>
+                    <label>Order Ref:</label><input type="text" id="order-ref" required>
+                    <label>Type of Work:</label><select id="work-type" required></select>
+                    <label>Instructions:</label><textarea id="order-notes" rows="3"></textarea>
+                    <button type="submit">Submit Order</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="detail-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('detail-modal')">&times;</span>
+                <div id="detail-content">
+                    <!-- Order details, history, and quick edit will be rendered here -->
+                </div>
+            </div>
+        </div>
+        
+        <div id="reports-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('reports-modal')">&times;</span>
+                <h2>Reports</h2>
+                <div id="reports-content">
+                    <!-- Reports table/content will be rendered here -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
